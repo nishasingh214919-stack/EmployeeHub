@@ -10,10 +10,14 @@ const { Server } = require("socket.io");
 const app = express();
 const server = http.createServer(app);
 const io = new Server(server, {
+    // cors: {
+    //     origin: "http://localhost:5173",
+    //     methods: ["GET", "POST", "PUT", "DELETE"]
+    // }
     cors: {
-        origin: "http://localhost:5173",
-        methods: ["GET", "POST", "PUT", "DELETE"]
-    }
+    origin: process.env.CLIENT_URL || "http://localhost:5173",
+    methods: ["GET", "POST", "PUT", "DELETE"]
+}
 });
 
 io.on("connection", (socket) => {
@@ -23,11 +27,14 @@ io.on("connection", (socket) => {
         console.log("User disconnected:", socket.id);
     });
 });
-app.use(cors());
+// app.use(cors());
+app.use(cors({
+    origin: process.env.CLIENT_URL || "http://localhost:5173"
+}));
 
 app.use(express.json());
 
-const PORT = 5000;
+// const PORT = 5000;
 
 pool.connect()
     .then(client => {
@@ -309,6 +316,12 @@ app.delete('/api/employees/:id', async (req, res) => {
 //     console.log(`Employee API: http://localhost:${PORT}/api/employees`);
 // });
 
-server.listen(5000, () => {
-    console.log("Server running on port 5000");
+// server.listen(5000, () => {
+//     console.log("Server running on port 5000");
+// });
+
+const PORT = process.env.PORT || 5000;
+
+server.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
 });
