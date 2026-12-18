@@ -11,6 +11,7 @@ import { FiEdit3 } from "react-icons/fi";
 import { FaRegTrashAlt } from "react-icons/fa";
 import { IoClose } from "react-icons/io5";
 import axios from "axios";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -99,7 +100,8 @@ useEffect(() => {
 
   const fetchEmployees = async () => {
     try {
-      const response = await axios.get('http://localhost:5000/api/employees');
+      // const response = await axios.get('http://localhost:5000/api/employees');
+      const response = await axios.get(`${API_URL}/api/employees`);
 
       // console.log(response.data)
       setEmployees(response.data)
@@ -126,7 +128,8 @@ useEffect(() => {
 
       // POST API call
       const response = await axios.post(
-        "http://localhost:5000/api/employees",
+        `${API_URL}/api/employees`,
+        // "http://localhost:5000/api/employees",
         {
           name: name,
           department: department,
@@ -162,7 +165,8 @@ useEffect(() => {
 
       // PUT API call
       const response = await axios.put(
-        `http://localhost:5000/api/employees/${editEmployee.id}`,
+        // `http://localhost:5000/api/employees/${editEmployee.id}`,
+        `${API_URL}/api/employees/${editEmployee.id}`,
         {
           name: editName,
           department: editDepartment,
@@ -190,7 +194,8 @@ useEffect(() => {
   const handleDeleteEmployee = async () => {
     try {
       const response = await axios.delete(
-        `http://localhost:5000/api/employees/${deleteEmployee.id}`
+        // `http://localhost:5000/api/employees/${deleteEmployee.id}`
+        `${API_URL}/api/employees/${deleteEmployee.id}`
       );
 
       console.log("Employee deleted:", response.data);
